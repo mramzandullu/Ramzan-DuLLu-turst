@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sawera Trust</title>
+
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  margin:0;padding:0;color:#fff
+}
+.container{
+  max-width:420px;
+  margin:30px auto;
+  background:#ffffff;
+  color:#000;
+  border-radius:16px;
+  box-shadow:0 15px 40px rgba(0,0,0,.3);
+  overflow:hidden
+}
+.header{
+  background:#1f7aec;
+  padding:18px;
+  text-align:center;
+  color:#fff
+}
+.card{padding:18px;display:none}
+.card.active{display:block}
+input,button{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:10px;
+  border:1px solid #ccc;
+  font-size:15px
+}
+button{
+  background:#1f7aec;
+  color:#fff;
+  border:none;
+  font-weight:bold;
+  cursor:pointer
+}
+button:hover{opacity:.9}
+.plan{
+  border:2px solid #1f7aec;
+  border-radius:14px;
+  padding:14px;
+  margin-top:10px;
+  text-align:center
+}
+.price{
+  font-size:26px;
+  font-weight:800;
+  color:#1f7aec
+}
+.notice{
+  background:#fff3cd;
+  border:1px solid #ffe69c;
+  padding:10px;
+  border-radius:10px;
+  font-size:13px;
+  margin-top:10px
+}
+.footer{
+  text-align:center;
+  font-size:12px;
+  color:#666;
+  padding:10px
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h2>Sawera Trust</h2>
+    <p>Member Panel</p>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="card active" id="login">
+    <h3>لاگ اِن</h3>
+    <input type="text" placeholder="موبائل نمبر">
+    <input type="password" placeholder="پاس ورڈ">
+    <button onclick="goDashboard()">لاگ اِن کریں</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="card" id="dashboard">
+    <h3>Dashboard</h3>
+    <p>خوش آمدید 👋</p>
+    <button onclick="goPlans()">پلان دیکھیں</button>
+  </div>
+
+  <!-- PLANS -->
+  <div class="card" id="plans">
+    <h3>Available Plan</h3>
+
+    <div class="plan">
+      <h4>Basic Plan</h4>
+      <div class="price">Rs 280</div>
+      <p>مدت: 50 دن</p>
+      <p>روزانہ: Rs 70 (Display Only)</p>
+      <button onclick="goPayment()">Plan Active کریں</button>
+    </div>
+  </div>
+
+  <!-- PAYMENT -->
+  <div class="card" id="payment">
+    <h3>EasyPaisa Payment</h3>
+
+    <p><b>Account Number:</b></p>
+    <input value="0341-7347363" disabled>
+
+    <p><b>Account Name:</b></p>
+    <input value="Muhammad Ramzan" disabled>
+
+    <p><b>Amount:</b></p>
+    <input value="280 PKR" disabled>
+
+    <div class="notice">
+      ⚠️ یہ صرف UI / display ہے۔  
+      کوئی حقیقی ادائیگی یا خودکار منافع شامل نہیں۔
+    </div>
+
+    <button onclick="alert('Payment Screen Demo')">
+      Pay Now
+    </button>
+  </div>
+
+  <div class="footer">
+    © Sawera Trust
+  </div>
+
+</div>
+
+<script>
+function goDashboard(){
+  document.getElementById("login").classList.remove("active");
+  document.getElementById("dashboard").classList.add("active");
+}
+function goPlans(){
+  document.getElementById("dashboard").classList.remove("active");
+  document.getElementById("plans").classList.add("active");
+}
+function goPayment(){
+  document.getElementById("plans").classList.remove("active");
+  document.getElementById("payment").classList.add("active");
+}
+</script>
+
+</body>
+</html>
